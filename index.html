@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Focusguard: a Chrome extension for daily site limits and focus hours</title>
+<meta name="description" content="See where your browsing time goes, set daily limits per site, and block distractions during focus hours. Open source, private, no account.">
+<link rel="icon" href="icons/icon-48.png">
+<link rel="stylesheet" href="style.css">
+<style>
+  .hero { padding: 48px 20px 24px; text-align: center; }
+  .hero h1 { font-size: clamp(28px, 5vw, 44px); }
+  .hero p { max-width: 620px; margin: 10px auto; font-size: 17px; }
+  .demo { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; padding: 10px 20px 30px; align-items: flex-start; }
+  .frame { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--bg); box-shadow: 0 10px 30px rgba(0,0,0,.12); }
+  .frame header { padding: 6px 12px; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--line); background: var(--card); }
+  iframe { border: 0; display: block; }
+  .controls { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 4px 0 20px; }
+  .features { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; padding: 0 20px 30px; }
+  .features div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  ol { max-width: 640px; margin: 0 auto 40px; padding: 0 40px; }
+  footer { text-align: center; padding: 30px; color: var(--muted); }
+  a { color: var(--accent); }
+</style>
+</head><body>
+<section class="hero">
+  <img src="icons/icon-128.png" width="72" height="72" alt="">
+  <h1>Focusguard</h1>
+  <p>A Chrome extension that shows where your browsing time goes, gives each distracting site a daily limit, and blocks them during your focus hours.</p>
+  <p class="muted">Everything runs in your browser. No account, no servers, nothing sent anywhere.</p>
+  <p class="row" style="justify-content:center;margin-top:18px"><a href="https://github.com/f260516-hub/focusguard/releases/latest"><button class="primary">Download</button></a><a href="https://github.com/f260516-hub/focusguard"><button>Source code</button></a></p>
+</section>
+
+<h2 style="text-align:center">Try it right here</h2>
+<p class="muted" style="text-align:center;margin-top:0">These are the extension's real pages, running against a demo week of data stored in this page.</p>
+<div class="controls">
+  <button data-add="youtube.com">+10 minutes on YouTube</button>
+  <button data-add="reddit.com">+10 minutes on Reddit</button>
+  <button data-add="github.com">+10 minutes on GitHub</button>
+  <button id="reset">Reset demo</button>
+</div>
+<div class="demo">
+  <div class="frame"><header>Toolbar popup (you are on youtube.com)</header><iframe id="popup" src="popup.html" width="340" height="560" title="Popup"></iframe></div>
+  <div class="frame"><header>What reddit.com shows once the limit is used</header><iframe id="blocked" src="blocked.html?url=https%3A%2F%2Fwww.reddit.com%2F&reason=limit&rule=reddit.com" width="460" height="420" title="Block page"></iframe></div>
+</div>
+
+<div class="features">
+  <div><b>Honest time tracking</b><br><span class="muted">Counts only the tab you are looking at, in a focused window, while you are active. Sleep and idle time are not counted.</span></div>
+  <div><b>Daily limits per site</b><br><span class="muted">Covers subdomains too (m.youtube.com counts toward youtube.com). Limits reset at local midnight.</span></div>
+  <div><b>Focus hours and sessions</b><br><span class="muted">Schedule blocking by weekday, even across midnight, or start a 25, 50 or 90 minute session from the popup.</span></div>
+  <div><b>Snoozes with friction</b><br><span class="muted">Typing a sentence (no pasting) buys five minutes, a few times a day. Enough for real needs, annoying for habits.</span></div>
+</div>
+
+<h2 style="text-align:center">Install</h2>
+<ol>
+  <li>Download <code>focusguard.zip</code> from the <a href="https://github.com/f260516-hub/focusguard/releases/latest">latest release</a> and unzip it.</li>
+  <li>Open <code>chrome://extensions</code> and turn on <b>Developer mode</b>.</li>
+  <li>Click <b>Load unpacked</b> and choose the unzipped folder. Pin Focusguard to the toolbar.</li>
+</ol>
+<footer>Open source under the MIT license · <a href="https://github.com/f260516-hub/focusguard">github.com/f260516-hub/focusguard</a></footer>
+<script type="module">
+  import { createDemo } from './src/demo.js';
+  const send = createDemo();
+  const reload = () => { document.getElementById('blocked').contentWindow.location.reload(); };
+  for (const b of document.querySelectorAll('[data-add]')) b.onclick = async () => { await send({ type: 'addMinutes', domain: b.dataset.add, minutes: 10 }); reload(); };
+  document.getElementById('reset').onclick = async () => { await send({ type: 'reset' }); reload(); };
+</script>
+</body></html>

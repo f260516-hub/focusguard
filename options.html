@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Focusguard settings</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="page">
+  <h1>Focusguard settings</h1>
+  <p class="muted">Everything stays in your browser. Nothing is sent anywhere.</p>
+
+  <h2>Site rules</h2>
+  <table><thead><tr><th>Site</th><th>Rule</th><th>Daily limit (minutes)</th><th></th></tr></thead><tbody id="rules"></tbody></table>
+  <form id="add" class="row" style="margin-top:10px">
+    <input id="newDomain" placeholder="e.g. netflix.com" required style="flex:1">
+    <select id="newMode"><option value="limit">Daily limit</option><option value="block">Always block</option></select>
+    <input id="newLimit" type="number" min="1" max="1440" value="30" style="width:90px">
+    <button class="primary">Add</button>
+  </form>
+  <p id="addError" style="color:var(--red)"></p>
+
+  <h2>Focus hours</h2>
+  <p class="muted">Inside these windows every site with a rule is blocked.</p>
+  <div id="hours"></div>
+  <button id="addHours" style="margin-top:8px">Add a window</button>
+
+  <h2>Other</h2>
+  <p class="row">Daily goal on limited sites <input id="goal" type="number" min="0" style="width:90px"> minutes</p>
+  <p class="row">Stop counting after <input id="idle" type="number" min="15" style="width:90px"> seconds without activity</p>
+  <p class="row">Snooze length <input id="snooze" type="number" min="1" max="60" style="width:90px"> minutes, at most <input id="snoozes" type="number" min="0" max="20" style="width:70px"> per day</p>
+
+  <p class="row" style="margin-top:24px"><button class="primary" id="save">Save</button><span id="saved" class="muted"></span></p>
+
+  <h2>Your data</h2>
+  <p class="row"><button id="export">Export as JSON</button><button id="reset">Clear usage history</button></p>
+  <script type="module" src="src/options.js"></script>
+</div></body></html>

@@ -1,0 +1,9 @@
+{
+  "name": "focusguard",
+  "version": "1.0.0",
+  "description": "Chrome extension that tracks where your browsing time goes, sets daily limits per site, and blocks distractions during focus hours",
+  "type": "module",
+  "scripts": { "test": "node --test" },
+  "license": "MIT",
+  "engines": { "node": ">=20" }
+}

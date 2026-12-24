@@ -1,0 +1,23 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm test
+      - name: Build the extension zip
+        run: |
+          mkdir -p dist/focusguard
+          cp -r manifest.json popup.html options.html blocked.html style.css icons dist/focusguard/
+          mkdir -p dist/focusguard/src && cp src/core.js src/background.js src/api.js src/popup.js src/options.js src/blocked.js src/demo.js dist/focusguard/src/
+          cd dist && zip -r focusguard.zip focusguard
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/focusguard.zip
